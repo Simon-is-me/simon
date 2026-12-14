@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ne"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Book a Ride • सवारी बुक गर्नुहोस् | Gram Auto Sewa</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "background": "#faf8ff",
+            "surface-dim": "#d2d9f4",
+            "on-tertiary-fixed-variant": "#8a143c",
+            "surface-container-high": "#e2e7ff",
+            "tertiary": "#a72d51",
+            "error": "#ba1a1a",
+            "outline-variant": "#bdcaba",
+            "surface-tint": "#006e2d",
+            "outline": "#6e7b6c",
+            "secondary": "#006d30",
+            "surface-variant": "#dae2fd",
+            "on-error-container": "#93000a",
+            "tertiary-fixed-dim": "#ffb2bf",
+            "primary-fixed-dim": "#62df7d",
+            "on-tertiary-fixed": "#3f0016",
+            "surface-bright": "#faf8ff",
+            "on-surface-variant": "#3e4a3d",
+            "on-secondary-fixed-variant": "#005323",
+            "on-tertiary-container": "#fffbff",
+            "secondary-container": "#92f5a4",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed": "#00210a",
+            "on-primary": "#ffffff",
+            "on-background": "#131b2e",
+            "tertiary-fixed": "#ffd9de",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-fixed": "#002109",
+            "on-secondary": "#ffffff",
+            "on-secondary-container": "#007233",
+            "secondary-fixed-dim": "#79db8d",
+            "surface-container-highest": "#dae2fd",
+            "on-primary-container": "#f7fff2",
+            "inverse-primary": "#62df7d",
+            "on-primary-fixed-variant": "#005320",
+            "inverse-surface": "#283044",
+            "secondary-fixed": "#95f8a7",
+            "on-surface": "#131b2e",
+            "primary-fixed": "#7ffc97",
+            "on-error": "#ffffff",
+            "surface-container": "#eaedff",
+            "surface": "#faf8ff",
+            "tertiary-container": "#c74668",
+            "inverse-on-surface": "#eef0ff",
+            "primary": "#006b2c",
+            "surface-container-low": "#f2f3ff",
+            "on-tertiary": "#ffffff",
+            "primary-container": "#00873a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.25rem",
+            "space-xs": "0.5rem",
+            "space-xl": "3rem",
+            "space-sm": "0.75rem",
+            "space-md": "1.25rem",
+            "space-lg": "2rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Noto Sans"],
+            "headline-md": ["Noto Sans"],
+            "title-lg": ["Noto Sans"],
+            "title-md": ["Noto Sans"],
+            "body-lg": ["Noto Sans"],
+            "body-md": ["Noto Sans"],
+            "label-md": ["Noto Sans"],
+            "label-lg": ["Noto Sans"],
+            "headline-lg-mobile": ["Noto Sans"],
+            "headline-sm": ["Noto Sans"],
+            "label-sm": ["Noto Sans"]
+          },
+          "fontSize": {
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+            "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "title-md": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "label-lg": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-sm": ["22px", { "lineHeight": "30px", "fontWeight": "600" }],
+            "label-sm": ["13px", { "lineHeight": "18px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Noto Sans', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col antialiased">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest dark:bg-inverse-surface sticky top-0 z-30">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-4 md:px-8 py-3">
+<a class="font-title-lg text-title-lg font-bold text-primary dark:text-inverse-primary tracking-tight flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-lg" href="#">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">electric_rickshaw</span>
+<span class="truncate">Gram Auto Sewa • ग्रामीण यातायात सेवा</span>
+</a>
+<!-- Desktop Navigation Links (Hidden on Mobile) -->
+<nav aria-label="Main Navigation" class="hidden md:flex items-center gap-6">
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-inverse-on-surface hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-low px-2 py-1 rounded transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" href="#">Home</a>
+<a class="font-label-lg text-label-lg text-primary dark:text-inverse-primary font-bold pb-1 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" href="#">Book a Ride</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-inverse-on-surface hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-low px-2 py-1 rounded transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" href="#">My Bookings</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-inverse-on-surface hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-low px-2 py-1 rounded transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" href="#">Driver</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-inverse-on-surface hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-low px-2 py-1 rounded transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" href="#">Help</a>
+</nav>
+<!-- Trailing Primary Action -->
+<button class="font-label-md text-label-md bg-surface-container-low text-primary px-3 py-2 rounded-lg border border-outline-variant hover:bg-surface-container transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 shrink-0" id="langToggleBtn" type="button">
+        नेपाली / EN
+      </button>
+</div>
+</header>
+<!-- Main Content: Mobile-First Single-Column Form -->
+<main class="flex-1 w-full max-w-lg mx-auto px-margin py-space-md pb-space-xl">
+<!-- Page Header -->
+<div class="mb-space-md">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">
+        Book a Ride • सवारी बुक गर्नुहोस्
+      </h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+        छिटो र भरपर्दो ग्रामीण यातायात सेवा • Fast &amp; reliable rural transport
+      </p>
+</div>
+<!-- Booking Form -->
+<form class="space-y-space-md" id="bookingForm" novalidate="">
+<!-- Pickup Location -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl border border-outline-variant">
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="pickupLocation">
+          Pickup Location / चढ्ने ठाउँ
+        </label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-primary pointer-events-none" style="font-variation-settings: 'FILL' 1;">my_location</span>
+<input class="w-full h-14 pl-11 pr-4 bg-surface-container-lowest text-on-surface font-body-md text-body-md border border-outline rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 placeholder:text-on-surface-variant/70" id="pickupLocation" name="pickupLocation" placeholder="उदा. बजार चोक, वडा नं. ४ • e.g. Bazaar Chowk" required="" type="text"/>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1.5">
+          तपाईं अहिले भएको ठाउँ वा नजिकको चोक लेख्नुहोस्
+        </p>
+</div>
+<!-- Destination Location -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl border border-outline-variant">
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="destinationLocation">
+          Destination Location / जाने ठाउँ
+        </label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-tertiary pointer-events-none" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<input class="w-full h-14 pl-11 pr-4 bg-surface-container-lowest text-on-surface font-body-md text-body-md border border-outline rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 placeholder:text-on-surface-variant/70" id="destinationLocation" name="destinationLocation" placeholder="उदा. स्वास्थ्य चौकी, बसपार्क • e.g. Health Post" required="" type="text"/>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1.5">
+          तपाईं पुग्न चाहेको गन्तव्य स्थान लेख्नुहोस्
+        </p>
+</div>
+<!-- Select Vehicle / गाडी छान्नुहोस् -->
+<div>
+<span class="block font-label-lg text-label-lg text-on-surface mb-2.5">
+          Select Vehicle / गाडी छान्नुहोस्
+        </span>
+<div aria-label="Select Vehicle" class="grid grid-cols-1 gap-space-sm" role="radiogroup">
+<!-- Card 1: Auto Rickshaw -->
+<button aria-checked="true" class="vehicle-card w-full flex items-center justify-between p-4 rounded-xl border-2 border-primary bg-secondary-container/40 text-left transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" data-fare="250" data-vehicle="auto" role="radio" type="button">
+<div class="flex items-center gap-3.5">
+<div class="w-12 h-12 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">electric_rickshaw</span>
+</div>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Auto Rickshaw / अटो रिक्सा</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">१–३ यात्रु • छिटो र सहज</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary check-icon" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</button>
+<!-- Card 2: Jeep -->
+<button aria-checked="false" class="vehicle-card w-full flex items-center justify-between p-4 rounded-xl border border-outline-variant bg-surface-container-lowest text-left hover:bg-surface-container-low transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" data-fare="450" data-vehicle="jeep" role="radio" type="button">
+<div class="flex items-center gap-3.5">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low text-on-surface flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">directions_car</span>
+</div>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Jeep / जीप</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">४–८ यात्रु • पहाडी बाटोको लागि</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant check-icon">radio_button_unchecked</span>
+</button>
+<!-- Card 3: Other -->
+<button aria-checked="false" class="vehicle-card w-full flex items-center justify-between p-4 rounded-xl border border-outline-variant bg-surface-container-lowest text-left hover:bg-surface-container-low transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" data-fare="300" data-vehicle="other" role="radio" type="button">
+<div class="flex items-center gap-3.5">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low text-on-surface flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">local_shipping</span>
+</div>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Other / अन्य</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">सामान वा विशेष सवारी</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant check-icon">radio_button_unchecked</span>
+</button>
+</div>
+</div>
+<!-- Number of Passengers / यात्रु संख्या -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl border border-outline-variant">
+<div class="flex items-center justify-between gap-4">
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface" for="passengerCount">
+              Number of Passengers / यात्रु संख्या
+            </label>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">
+              कति जना यात्रा गर्दै हुनुहुन्छ?
+            </p>
+</div>
+<div class="flex items-center gap-3">
+<button aria-label="Decrease passengers" class="w-12 h-12 rounded-lg border border-outline bg-surface-container-lowest text-on-surface flex items-center justify-center hover:bg-surface-container-low active:bg-surface-container transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" id="decreasePassengers" type="button">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<span aria-live="polite" class="font-headline-sm text-headline-sm text-on-surface w-8 text-center select-none" id="passengerCount">1</span>
+<button aria-label="Increase passengers" class="w-12 h-12 rounded-lg border border-primary bg-primary text-on-primary flex items-center justify-center hover:bg-primary-container transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" id="increasePassengers" type="button">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Phone Number / फोन नम्बर -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl border border-outline-variant">
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="phoneNumber">
+          Phone Number / फोन नम्बर
+        </label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-primary pointer-events-none" style="font-variation-settings: 'FILL' 1;">call</span>
+<input class="w-full h-14 pl-11 pr-4 bg-surface-container-lowest text-on-surface font-body-lg text-body-lg border border-outline rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 placeholder:text-on-surface-variant/70" id="phoneNumber" inputmode="numeric" name="phoneNumber" placeholder="98XXXXXXXX" required="" type="tel"/>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1.5">
+          ड्राइभरले तपाईंलाई सम्पर्क गर्न यही नम्बरमा फोन गर्नुहुनेछ
+        </p>
+</div>
+<!-- Estimated Fare Summary Box -->
+<div class="bg-secondary-container/60 border-l-4 border-primary p-space-md rounded-xl flex items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">payments</span>
+<div>
+<p class="font-label-lg text-label-lg text-on-secondary-fixed">
+              Estimated Fare / अनुमानित भाडा: <span class="font-bold" id="fareDisplay">रु. 250</span>
+</p>
+<p class="font-label-sm text-label-sm text-on-secondary-fixed-variant">
+              दूरी अनुसार भाडा तय हुनेछ • Fare may vary by distance
+            </p>
+</div>
+</div>
+</div>
+<!-- Confirm Booking Button -->
+<div class="pt-2">
+<button class="w-full min-h-[56px] bg-primary hover:bg-primary-container text-on-primary font-title-md text-title-md rounded-xl flex items-center justify-center gap-2.5 px-6 py-3.5 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" id="confirmBtn" type="submit">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Confirm Booking / बुकिङ पक्का गर्नुहोस्</span>
+</button>
+<!-- Reassuring Note Below -->
+<p class="font-label-sm text-label-sm text-on-surface-variant text-center mt-3 flex items-center justify-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[18px]">verified_user</span>
+<span>कुनै अग्रिम शुल्क लाग्दैन • No advance payment required. Pay driver directly.</span>
+</p>
+</div>
+<!-- Inline Confirmation Banner (Hidden by default) -->
+<div aria-live="polite" class="hidden bg-primary-container text-on-primary-container p-space-md rounded-xl border border-primary" id="confirmationMessage" role="status">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;">task_alt</span>
+<div>
+<h2 class="font-title-md text-title-md">बुकिङ अनुरोध पठाइयो! • Booking Request Sent!</h2>
+<p class="font-body-md text-body-md mt-1 opacity-95">
+              नजिकको ड्राइभरले तपाईंको फोन नम्बरमा छिट्टै सम्पर्क गर्नुहुनेछ।
+            </p>
+</div>
+</div>
+</div>
+</form>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-inverse-surface mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center w-full max-w-7xl mx-auto px-4 md:px-8 py-8 gap-4">
+<div class="font-title-md text-title-md font-bold text-primary dark:text-inverse-primary text-center md:text-left">
+        © 2025 Gram Auto Sewa • ग्रामीण यातायात सेवा
+      </div>
+<nav aria-label="Footer Navigation" class="flex flex-wrap justify-center gap-4 md:gap-6">
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-inverse-on-surface hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded" href="#">Home</a>
+<a class="font-body-md text-body-md text-primary dark:text-inverse-primary font-bold transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded" href="#">Book a Ride</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-inverse-on-surface hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded" href="#">My Bookings</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-inverse-on-surface hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded" href="#">Driver Dashboard</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-inverse-on-surface hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded" href="#">Contact &amp; Help</a>
+</nav>
+</div>
+</footer>
+<script>
+    (function () {
+      const vehicleCards = document.querySelectorAll('.vehicle-card');
+      const fareDisplay = document.getElementById('fareDisplay');
+      const passengerCountEl = document.getElementById('passengerCount');
+      const decreaseBtn = document.getElementById('decreasePassengers');
+      const increaseBtn = document.getElementById('increasePassengers');
+      const bookingForm = document.getElementById('bookingForm');
+      const confirmationMessage = document.getElementById('confirmationMessage');
+
+      let selectedBaseFare = 250;
+      let passengers = 1;
+
+      function updateFare() {
+        const extraPassengers = Math.max(0, passengers - 1);
+        const totalFare = selectedBaseFare + extraPassengers * 30;
+        fareDisplay.textContent = 'रु. ' + totalFare;
+      }
+
+      vehicleCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          vehicleCards.forEach((c) => {
+            c.setAttribute('aria-checked', 'false');
+            c.classList.remove('border-2', 'border-primary', 'bg-secondary-container/40');
+            c.classList.add('border', 'border-outline-variant', 'bg-surface-container-lowest');
+            const iconBox = c.querySelector('div > div:first-child');
+            iconBox.classList.remove('bg-primary', 'text-on-primary');
+            iconBox.classList.add('bg-surface-container-low', 'text-on-surface');
+            const checkIcon = c.querySelector('.check-icon');
+            checkIcon.textContent = 'radio_button_unchecked';
+            checkIcon.classList.remove('text-primary');
+            checkIcon.classList.add('text-outline-variant');
+            checkIcon.style.fontVariationSettings = "'FILL' 0";
+          });
+
+          card.setAttribute('aria-checked', 'true');
+          card.classList.remove('border', 'border-outline-variant', 'bg-surface-container-lowest');
+          card.classList.add('border-2', 'border-primary', 'bg-secondary-container/40');
+          const iconBox = card.querySelector('div > div:first-child');
+          iconBox.classList.remove('bg-surface-container-low', 'text-on-surface');
+          iconBox.classList.add('bg-primary', 'text-on-primary');
+          const checkIcon = card.querySelector('.check-icon');
+          checkIcon.textContent = 'check_circle';
+          checkIcon.classList.remove('text-outline-variant');
+          checkIcon.classList.add('text-primary');
+          checkIcon.style.fontVariationSettings = "'FILL' 1";
+
+          selectedBaseFare = parseInt(card.getAttribute('data-fare'), 10) || 250;
+          updateFare();
+        });
+      });
+
+      decreaseBtn.addEventListener('click', () => {
+        if (passengers > 1) {
+          passengers -= 1;
+          passengerCountEl.textContent = passengers;
+          updateFare();
+        }
+      });
+
+      increaseBtn.addEventListener('click', () => {
+        if (passengers < 8) {
+          passengers += 1;
+          passengerCountEl.textContent = passengers;
+          updateFare();
+        }
+      });
+
+      bookingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        confirmationMessage.classList.remove('hidden');
+        confirmationMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    })();
+  </script>
+</body></html>

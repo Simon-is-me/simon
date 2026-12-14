@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#eef2f6"/>
+  <path d="M0 430 L180 310 L350 385 L560 270 L800 390 L800 600 L0 600 Z" fill="#cbd5e1"/>
+  <rect x="0" y="455" width="800" height="145" fill="#1e293b"/>
+  <line x1="0" y1="528" x2="800" y2="528" stroke="#f97316" stroke-width="6" stroke-dasharray="36 28"/>
+  <!-- SUV Body -->
+  <path d="M165 405 L190 295 Q200 275 225 275 L505 275 Q535 275 555 300 L605 345 L635 358 Q655 366 655 390 L655 422 Q655 435 638 435 L178 435 Q160 435 165 405 Z" fill="#0f2444"/>
+  <!-- Roof rack -->
+  <rect x="230" y="262" width="265" height="10" rx="4" fill="#ea580c"/>
+  <!-- Windows -->
+  <path d="M225 292 L320 292 L320 348 L205 348 Z" fill="#dbeafe"/>
+  <rect x="335" y="292" width="95" height="56" rx="4" fill="#dbeafe"/>
+  <path d="M445 292 L505 292 Q522 292 536 312 L565 348 L445 348 Z" fill="#dbeafe"/>
+  <!-- Accent stripe -->
+  <rect x="195" y="378" width="440" height="10" rx="5" fill="#f97316"/>
+  <!-- Headlight -->
+  <rect x="628" y="366" width="26" height="18" rx="6" fill="#fef08a"/>
+  <!-- Wheels -->
+  <circle cx="265" cy="438" r="46" fill="#0f172a"/>
+  <circle cx="265" cy="438" r="24" fill="#e2e8f0"/>
+  <circle cx="555" cy="438" r="46" fill="#0f172a"/>
+  <circle cx="555" cy="438" r="24" fill="#e2e8f0"/>
+</svg>

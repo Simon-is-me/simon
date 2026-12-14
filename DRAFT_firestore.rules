@@ -1,0 +1,269 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isEmailVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isEmailVerified() && request.auth.uid == uid;
+    }
+
+    function isRegisteredDriver() {
+      return isEmailVerified() && exists(/databases/$(database)/documents/driverProfiles/$(request.auth.uid));
+    }
+
+    function isValidVehicleType(v) {
+      return v is string && v in ['auto', 'jeep', 'other'];
+    }
+
+    function isValidUserAccount(data, uid) {
+      return data.keys().hasAll(['uid', 'displayName', 'activeRole', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'activeRole', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == uid && isValidId(data.uid)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+        && data.activeRole is string && data.activeRole in ['passenger', 'driver']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPrivateInfo(data, uid) {
+      return data.keys().hasAll(['uid', 'email', 'phone', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'phone', 'updatedAt'])
+        && data.uid is string && data.uid == uid && isValidId(data.uid)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && data.phone is string && data.phone.size() <= 20
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDriverProfile(data, driverId) {
+      return data.keys().hasAll(['driverId', 'displayName', 'vehicleType', 'vehiclePlate', 'phone', 'isOnline', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['driverId', 'displayName', 'vehicleType', 'vehiclePlate', 'phone', 'isOnline', 'createdAt', 'updatedAt'])
+        && data.driverId is string && data.driverId == driverId && isValidId(data.driverId)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+        && isValidVehicleType(data.vehicleType)
+        && data.vehiclePlate is string && data.vehiclePlate.size() >= 2 && data.vehiclePlate.size() <= 40
+        && data.phone is string && data.phone.size() >= 7 && data.phone.size() <= 20
+        && data.isOnline is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBooking(data) {
+      return data.keys().hasAll([
+          'bookingCode', 'passengerId', 'passengerName', 'passengerPhone',
+          'pickup', 'destination', 'vehicleType', 'passengers', 'fare',
+          'status', 'driverId', 'driverName', 'driverPhone', 'driverVehicle',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'bookingCode', 'passengerId', 'passengerName', 'passengerPhone',
+          'pickup', 'destination', 'vehicleType', 'passengers', 'fare',
+          'status', 'driverId', 'driverName', 'driverPhone', 'driverVehicle',
+          'createdAt', 'updatedAt'
+        ])
+        && data.bookingCode is string && data.bookingCode.size() >= 4 && data.bookingCode.size() <= 16
+        && data.passengerId is string && isValidId(data.passengerId)
+        && data.passengerName is string && data.passengerName.size() >= 1 && data.passengerName.size() <= 80
+        && data.passengerPhone is string && data.passengerPhone.size() >= 7 && data.passengerPhone.size() <= 20
+        && data.pickup is string && data.pickup.size() >= 1 && data.pickup.size() <= 160
+        && data.destination is string && data.destination.size() >= 1 && data.destination.size() <= 160
+        && isValidVehicleType(data.vehicleType)
+        && data.passengers is int && data.passengers >= 1 && data.passengers <= 8
+        && data.fare is int && data.fare >= 50 && data.fare <= 50000
+        && data.status is string && data.status in ['pending', 'accepted', 'rejected', 'completed', 'cancelled']
+        && (data.driverId == null || (data.driverId is string && isValidId(data.driverId)))
+        && (data.driverName == null || (data.driverName is string && data.driverName.size() >= 1 && data.driverName.size() <= 80))
+        && (data.driverPhone == null || (data.driverPhone is string && data.driverPhone.size() >= 7 && data.driverPhone.size() <= 20))
+        && (data.driverVehicle == null || (data.driverVehicle is string && data.driverVehicle.size() >= 1 && data.driverVehicle.size() <= 80))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function bookingImmutableFieldsUnchanged() {
+      return incoming().bookingCode == existing().bookingCode
+        && incoming().passengerId == existing().passengerId
+        && incoming().passengerName == existing().passengerName
+        && incoming().passengerPhone == existing().passengerPhone
+        && incoming().pickup == existing().pickup
+        && incoming().destination == existing().destination
+        && incoming().vehicleType == existing().vehicleType
+        && incoming().passengers == existing().passengers
+        && incoming().fare == existing().fare
+        && incoming().createdAt == existing().createdAt;
+    }
+
+    function isValidSupportReport(data) {
+      return data.keys().hasAll(['userId', 'phone', 'description', 'createdAt'])
+        && data.keys().hasOnly(['userId', 'phone', 'description', 'createdAt'])
+        && data.userId is string && isValidId(data.userId)
+        && data.phone is string && data.phone.size() >= 7 && data.phone.size() <= 20
+        && data.description is string && data.description.size() >= 1 && data.description.size() <= 1000
+        && data.createdAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserAccount(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserAccount(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'activeRole', 'updatedAt']);
+      allow delete: if false;
+
+      match /private/{docId} {
+        allow get: if isValidId(userId) && docId == 'info' && isOwner(userId);
+        allow list: if false;
+        allow create: if isValidId(userId)
+          && docId == 'info'
+          && isOwner(userId)
+          && isValidPrivateInfo(incoming(), userId)
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId)
+          && docId == 'info'
+          && isOwner(userId)
+          && isValidPrivateInfo(incoming(), userId)
+          && incoming().uid == existing().uid
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'phone', 'updatedAt']);
+        allow delete: if false;
+      }
+    }
+
+    match /driverProfiles/{driverId} {
+      allow get: if isValidId(driverId) && isOwner(driverId);
+      allow list: if false;
+      allow create: if isValidId(driverId)
+        && isOwner(driverId)
+        && isValidDriverProfile(incoming(), driverId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(driverId)
+        && isOwner(driverId)
+        && isValidDriverProfile(incoming(), driverId)
+        && incoming().driverId == existing().driverId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'vehicleType', 'vehiclePlate', 'phone', 'isOnline', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    match /bookings/{bookingId} {
+      allow get: if isValidId(bookingId)
+        && isEmailVerified()
+        && (
+          existing().passengerId == request.auth.uid
+          || (isRegisteredDriver() && (existing().status == 'pending' || existing().driverId == request.auth.uid))
+        );
+
+      allow list: if isEmailVerified()
+        && (
+          existing().passengerId == request.auth.uid
+          || (isRegisteredDriver() && (existing().status == 'pending' || existing().driverId == request.auth.uid))
+        );
+
+      allow create: if isValidId(bookingId)
+        && isEmailVerified()
+        && isValidBooking(incoming())
+        && incoming().passengerId == request.auth.uid
+        && incoming().status == 'pending'
+        && incoming().driverId == null
+        && incoming().driverName == null
+        && incoming().driverPhone == null
+        && incoming().driverVehicle == null
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(bookingId)
+        && isEmailVerified()
+        && isValidBooking(incoming())
+        && bookingImmutableFieldsUnchanged()
+        && incoming().updatedAt == request.time
+        && !(existing().status in ['completed', 'cancelled', 'rejected'])
+        && (
+          // Action 1: Passenger cancels own pending booking
+          (
+            existing().passengerId == request.auth.uid
+            && existing().status == 'pending'
+            && incoming().status == 'cancelled'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          )
+          ||
+          // Action 2: Registered driver accepts pending booking
+          (
+            isRegisteredDriver()
+            && existing().status == 'pending'
+            && incoming().status == 'accepted'
+            && incoming().driverId == request.auth.uid
+            && incoming().driverName != null
+            && incoming().driverPhone != null
+            && incoming().driverVehicle != null
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'driverId', 'driverName', 'driverPhone', 'driverVehicle', 'updatedAt'])
+          )
+          ||
+          // Action 3: Registered driver rejects pending booking
+          (
+            isRegisteredDriver()
+            && existing().status == 'pending'
+            && incoming().status == 'rejected'
+            && incoming().driverId == request.auth.uid
+            && incoming().driverName != null
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'driverId', 'driverName', 'updatedAt'])
+          )
+          ||
+          // Action 4: Passenger or assigned driver completes an accepted booking
+          (
+            existing().status == 'accepted'
+            && incoming().status == 'completed'
+            && (
+              existing().passengerId == request.auth.uid
+              || (isRegisteredDriver() && existing().driverId == request.auth.uid)
+            )
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          )
+        );
+
+      allow delete: if false;
+    }
+
+    match /supportReports/{reportId} {
+      allow get: if isValidId(reportId) && isEmailVerified() && existing().userId == request.auth.uid;
+      allow list: if isEmailVerified() && existing().userId == request.auth.uid;
+      allow create: if isValidId(reportId)
+        && isEmailVerified()
+        && isValidSupportReport(incoming())
+        && incoming().userId == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update, delete: if false;
+    }
+  }
+}

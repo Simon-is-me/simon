@@ -1,0 +1,32 @@
+{% macro status_badge(status) -%}
+  {% if status == 'Pending' %}
+    <span class="inline-flex items-center gap-1.5 rounded-md border border-amber-300 bg-amber-50 px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-amber-900">
+      <span class="h-2 w-2 rounded-full bg-amber-500"></span>
+      Pending
+    </span>
+  {% elif status == 'Confirmed' %}
+    <span class="inline-flex items-center gap-1.5 rounded-md border border-emerald-300 bg-emerald-50 px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-emerald-900">
+      <span class="h-2 w-2 rounded-full bg-emerald-600"></span>
+      Confirmed
+    </span>
+  {% elif status == 'Rejected' %}
+    <span class="inline-flex items-center gap-1.5 rounded-md border border-rose-300 bg-rose-50 px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-rose-900">
+      <span class="h-2 w-2 rounded-full bg-rose-600"></span>
+      Rejected
+    </span>
+  {% elif status == 'Cancelled' %}
+    <span class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-slate-100 px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-slate-700">
+      <span class="h-2 w-2 rounded-full bg-slate-500"></span>
+      Cancelled
+    </span>
+  {% elif status == 'Completed' %}
+    <span class="inline-flex items-center gap-1.5 rounded-md border border-sky-300 bg-sky-50 px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-sky-900">
+      <span class="h-2 w-2 rounded-full bg-sky-600"></span>
+      Completed
+    </span>
+  {% else %}
+    <span class="inline-flex items-center rounded-md border border-slate-300 bg-slate-100 px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-slate-800">
+      {{ status }}
+    </span>
+  {% endif %}
+{%- endmacro %}

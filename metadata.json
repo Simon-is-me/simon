@@ -1,0 +1,6 @@
+{
+  "name": "Gram Auto Sewa • ग्रामीण यातायात सेवा",
+  "description": "Easy, affordable, and reliable rural auto-rickshaw and local transport booking for villages in Nepal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

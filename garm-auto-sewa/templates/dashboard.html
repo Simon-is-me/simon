@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status_badge %}
+{% block title %}Customer Dashboard — {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="bg-[#0f2444] text-white py-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div>
+      <p class="text-xs font-bold uppercase tracking-wider text-orange-300">Customer Portal</p>
+      <h1 class="mt-1 text-3xl font-extrabold">Welcome, {{ current_user.full_name }}</h1>
+      <p class="mt-1 text-sm sm:text-base text-slate-200">Manage your rental requests and view booking confirmations.</p>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <a href="{{ url_for('vehicles') }}" class="rounded-xl bg-[#ea580c] px-5 py-2.5 text-sm font-bold text-white hover:bg-orange-500 transition-colors">
+        Browse Vehicles
+      </a>
+      <a href="{{ url_for('profile') }}" class="rounded-xl border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-bold text-white hover:bg-white/20 transition-colors">
+        View My Profile
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+  <!-- Summary Metrics -->
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <p class="text-sm font-bold text-slate-500 uppercase tracking-wide">Total Bookings</p>
+      <p class="mt-2 text-4xl font-extrabold text-[#0f2444] tabular-nums">{{ total_bookings }}</p>
+      <a href="{{ url_for('my_bookings') }}" class="mt-3 inline-block text-sm font-bold text-[#ea580c] hover:underline">View All Bookings &rarr;</a>
+    </div>
+
+    <div class="rounded-2xl border border-amber-200 bg-amber-50/70 p-6 shadow-sm">
+      <p class="text-sm font-bold text-amber-900 uppercase tracking-wide">Pending Requests</p>
+      <p class="mt-2 text-4xl font-extrabold text-amber-950 tabular-nums">{{ pending_bookings }}</p>
+      <p class="mt-3 text-xs font-medium text-amber-900">Awaiting administrator review</p>
+    </div>
+
+    <div class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-6 shadow-sm">
+      <p class="text-sm font-bold text-emerald-900 uppercase tracking-wide">Confirmed Bookings</p>
+      <p class="mt-2 text-4xl font-extrabold text-emerald-950 tabular-nums">{{ confirmed_bookings }}</p>
+      <p class="mt-3 text-xs font-medium text-emerald-900">Approved and scheduled</p>
+    </div>
+  </div>
+
+  <!-- Recent Bookings -->
+  <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+    <div class="px-6 py-5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h2 class="text-xl font-extrabold text-[#0f2444]">Recent Bookings</h2>
+        <p class="text-sm text-slate-500">Your latest 5 vehicle rental requests.</p>
+      </div>
+      <a href="{{ url_for('my_bookings') }}" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-bold text-[#0f2444] hover:bg-slate-50">
+        Open My Bookings
+      </a>
+    </div>
+
+    {% if recent_bookings %}
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-[#f8f7f4] text-xs font-bold uppercase tracking-wider text-slate-600 border-b border-slate-200">
+            <tr>
+              <th class="px-6 py-3.5">Reference</th>
+              <th class="px-6 py-3.5">Vehicle</th>
+              <th class="px-6 py-3.5">Route</th>
+              <th class="px-6 py-3.5">Dates</th>
+              <th class="px-6 py-3.5">Total</th>
+              <th class="px-6 py-3.5">Status</th>
+              <th class="px-6 py-3.5 text-right">Details</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            {% for booking in recent_bookings %}
+              <tr class="hover:bg-slate-50/80">
+                <td class="px-6 py-4 font-bold text-[#0f2444] tabular-nums">{{ booking.booking_reference }}</td>
+                <td class="px-6 py-4 font-semibold text-[#0f2444]">{{ booking.vehicle.name }}</td>
+                <td class="px-6 py-4 text-slate-600">{{ booking.pickup_location }} &rarr; {{ booking.destination }}</td>
+                <td class="px-6 py-4 text-slate-600 tabular-nums whitespace-nowrap">{{ booking.pickup_date.strftime('%Y-%m-%d') }} to {{ booking.return_date.strftime('%Y-%m-%d') }}</td>
+                <td class="px-6 py-4 font-bold text-[#0f2444] tabular-nums">NPR {{ "{:,}".format(booking.total_price) }}</td>
+                <td class="px-6 py-4">{{ status_badge(booking.status) }}</td>
+                <td class="px-6 py-4 text-right">
+                  <a href="{{ url_for('booking_detail', booking_id=booking.id) }}" class="font-bold text-[#ea580c] hover:underline">View</a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="p-10 text-center">
+        <h3 class="text-lg font-extrabold text-[#0f2444]">No bookings yet</h3>
+        <p class="mt-1 text-sm text-slate-600">Browse our vehicle fleet to request your first trip.</p>
+        <a href="{{ url_for('vehicles') }}" class="mt-4 inline-block rounded-xl bg-[#ea580c] px-5 py-2.5 text-sm font-bold text-white hover:bg-orange-600">
+          Browse Available Vehicles
+        </a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

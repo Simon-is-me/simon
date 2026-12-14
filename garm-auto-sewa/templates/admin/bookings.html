@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status_badge %}
+{% block title %}Manage Bookings — {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="bg-[#0f2444] text-white py-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+    <div>
+      <p class="text-xs font-bold uppercase tracking-wider text-orange-300">Administrator Booking Review</p>
+      <h1 class="mt-1 text-3xl font-extrabold">Manage Customer Bookings</h1>
+      <p class="mt-1 text-sm sm:text-base text-slate-200">Approve pending reservations, reject conflicts, or mark finished trips completed.</p>
+    </div>
+    <div class="flex flex-wrap gap-2.5">
+      <a href="{{ url_for('admin_dashboard') }}" class="rounded-xl border border-white/25 bg-white/10 px-4 py-2 text-sm font-bold text-white hover:bg-white/20">Overview</a>
+      <a href="{{ url_for('admin_vehicles') }}" class="rounded-xl border border-white/25 bg-white/10 px-4 py-2 text-sm font-bold text-white hover:bg-white/20">Vehicles</a>
+      <a href="{{ url_for('admin_bookings') }}" class="rounded-xl bg-[#ea580c] px-4 py-2 text-sm font-bold text-white">Bookings</a>
+      <a href="{{ url_for('admin_customers') }}" class="rounded-xl border border-white/25 bg-white/10 px-4 py-2 text-sm font-bold text-white hover:bg-white/20">Customers</a>
+    </div>
+  </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+  <!-- Status Filters -->
+  <div class="flex flex-wrap items-center gap-2">
+    <a href="{{ url_for('admin_bookings') }}" class="rounded-lg px-3.5 py-2 text-sm font-bold border transition-colors {% if not status_filter %}bg-[#0f2444] text-white border-[#0f2444]{% else %}bg-white text-[#0f2444] border-slate-300 hover:bg-slate-100{% endif %}">
+      All Requests
+    </a>
+    {% for status in booking_statuses %}
+      <a href="{{ url_for('admin_bookings', status=status) }}" class="rounded-lg px-3.5 py-2 text-sm font-bold border transition-colors {% if status_filter == status %}bg-[#ea580c] text-white border-[#ea580c]{% else %}bg-white text-[#0f2444] border-slate-300 hover:bg-slate-100{% endif %}">
+        {{ status }}
+      </a>
+    {% endfor %}
+    <span class="ml-auto text-sm font-semibold text-slate-600 tabular-nums">
+      {{ bookings|length }} record{{ '' if bookings|length == 1 else 's' }}
+    </span>
+  </div>
+
+  {% if bookings %}
+    <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-[#f8f7f4] text-xs font-bold uppercase tracking-wider text-slate-600 border-b border-slate-200">
+            <tr>
+              <th class="px-5 py-3.5">Ref &amp; Vehicle</th>
+              <th class="px-5 py-3.5">Customer Details</th>
+              <th class="px-5 py-3.5">Route &amp; Dates</th>
+              <th class="px-5 py-3.5">Total Price</th>
+              <th class="px-5 py-3.5">Status</th>
+              <th class="px-5 py-3.5 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            {% for booking in bookings %}
+              <tr class="hover:bg-slate-50/80">
+                <td class="px-5 py-4">
+                  <div class="font-extrabold text-[#0f2444] tabular-nums">{{ booking.booking_reference }}</div>
+                  <div class="font-semibold text-slate-700">{{ booking.vehicle.name }}</div>
+                  <div class="text-xs text-slate-500">{{ booking.rental_days }} day{{ '' if booking.rental_days == 1 else 's' }} &middot; NPR {{ "{:,}".format(booking.daily_price) }}/day</div>
+                </td>
+                <td class="px-5 py-4">
+                  <div class="font-bold text-[#0f2444]">{{ booking.customer.full_name }}</div>
+                  <div class="text-xs text-slate-600 tabular-nums">{{ booking.customer.mobile }}</div>
+                  <div class="text-xs text-slate-500">{{ booking.customer.email }}</div>
+                </td>
+                <td class="px-5 py-4">
+                  <div class="font-semibold text-slate-800">{{ booking.pickup_location }} &rarr; {{ booking.destination }}</div>
+                  <div class="text-xs text-slate-600 tabular-nums">{{ booking.pickup_date.strftime('%Y-%m-%d') }} to {{ booking.return_date.strftime('%Y-%m-%d') }}</div>
+                </td>
+                <td class="px-5 py-4 font-extrabold text-[#0f2444] tabular-nums whitespace-nowrap">
+                  NPR {{ "{:,}".format(booking.total_price) }}
+                </td>
+                <td class="px-5 py-4 whitespace-nowrap">{{ status_badge(booking.status) }}</td>
+                <td class="px-5 py-4 text-right whitespace-nowrap">
+                  <div class="inline-flex items-center gap-2">
+                    {% if booking.status == 'Pending' %}
+                      <form method="post" action="{{ url_for('admin_booking_approve', booking_id=booking.id) }}" class="inline">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit" class="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-700 cursor-pointer">
+                          Approve
+                        </button>
+                      </form>
+                    {% endif %}
+                    {% if booking.status in ['Pending', 'Confirmed'] %}
+                      <form method="post" action="{{ url_for('admin_booking_reject', booking_id=booking.id) }}" class="inline">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit" class="rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-rose-700 cursor-pointer">
+                          Reject
+                        </button>
+                      </form>
+                    {% endif %}
+                    {% if booking.status == 'Confirmed' %}
+                      <form method="post" action="{{ url_for('admin_booking_complete', booking_id=booking.id) }}" class="inline">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit" class="rounded-lg bg-[#0f2444] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#162d50] cursor-pointer">
+                          Complete
+                        </button>
+                      </form>
+                    {% endif %}
+                    <a href="{{ url_for('booking_detail', booking_id=booking.id) }}" class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-[#0f2444] hover:bg-slate-100">
+                      Details
+                    </a>
+                  </div>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  {% else %}
+    <div class="rounded-2xl border border-slate-200 bg-white p-12 text-center shadow-sm">
+      <h2 class="text-xl font-extrabold text-[#0f2444]">No matching booking requests</h2>
+      <p class="mt-2 text-base text-slate-600">Try viewing all statuses or check back after customers submit booking requests.</p>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

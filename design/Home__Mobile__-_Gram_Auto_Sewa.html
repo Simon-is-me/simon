@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ne"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gram Auto Sewa • ग्रामीण यातायात सेवा</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "background": "#faf8ff",
+            "surface-dim": "#d2d9f4",
+            "on-tertiary-fixed-variant": "#8a143c",
+            "surface-container-high": "#e2e7ff",
+            "tertiary": "#a72d51",
+            "error": "#ba1a1a",
+            "outline-variant": "#bdcaba",
+            "surface-tint": "#006e2d",
+            "outline": "#6e7b6c",
+            "secondary": "#006d30",
+            "surface-variant": "#dae2fd",
+            "on-error-container": "#93000a",
+            "tertiary-fixed-dim": "#ffb2bf",
+            "primary-fixed-dim": "#62df7d",
+            "on-tertiary-fixed": "#3f0016",
+            "surface-bright": "#faf8ff",
+            "on-surface-variant": "#3e4a3d",
+            "on-secondary-fixed-variant": "#005323",
+            "on-tertiary-container": "#fffbff",
+            "secondary-container": "#92f5a4",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed": "#00210a",
+            "on-primary": "#ffffff",
+            "on-background": "#131b2e",
+            "tertiary-fixed": "#ffd9de",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-fixed": "#002109",
+            "on-secondary": "#ffffff",
+            "on-secondary-container": "#007233",
+            "secondary-fixed-dim": "#79db8d",
+            "surface-container-highest": "#dae2fd",
+            "on-primary-container": "#f7fff2",
+            "inverse-primary": "#62df7d",
+            "on-primary-fixed-variant": "#005320",
+            "inverse-surface": "#283044",
+            "secondary-fixed": "#95f8a7",
+            "on-surface": "#131b2e",
+            "primary-fixed": "#7ffc97",
+            "on-error": "#ffffff",
+            "surface-container": "#eaedff",
+            "surface": "#faf8ff",
+            "tertiary-container": "#c74668",
+            "inverse-on-surface": "#eef0ff",
+            "primary": "#006b2c",
+            "surface-container-low": "#f2f3ff",
+            "on-tertiary": "#ffffff",
+            "primary-container": "#00873a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.25rem",
+            "space-xs": "0.5rem",
+            "space-xl": "3rem",
+            "space-sm": "0.75rem",
+            "space-md": "1.25rem",
+            "space-lg": "2rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Noto Sans"],
+            "headline-md": ["Noto Sans"],
+            "title-lg": ["Noto Sans"],
+            "title-md": ["Noto Sans"],
+            "body-lg": ["Noto Sans"],
+            "body-md": ["Noto Sans"],
+            "label-md": ["Noto Sans"],
+            "label-lg": ["Noto Sans"],
+            "headline-lg-mobile": ["Noto Sans"],
+            "headline-sm": ["Noto Sans"],
+            "label-sm": ["Noto Sans"]
+          },
+          "fontSize": {
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+            "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "title-md": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "label-lg": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-sm": ["22px", { "lineHeight": "30px", "fontWeight": "600" }],
+            "label-sm": ["13px", { "lineHeight": "18px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Noto Sans', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-lowest text-on-surface antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest dark:bg-inverse-surface sticky top-0 z-50">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-4 md:px-8 py-3">
+<a class="text-title-lg font-title-lg font-bold text-primary dark:text-inverse-primary tracking-tight leading-tight" href="#">
+        Gram Auto Sewa • ग्रामीण यातायात सेवा
+      </a>
+<!-- Desktop Navigation Links (Hidden on Mobile) -->
+<nav aria-label="Main Navigation" class="hidden md:flex items-center gap-6">
+<a class="text-label-lg font-label-lg text-primary dark:text-inverse-primary font-bold pb-1 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-colors duration-150" href="#">Home</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-inverse-on-surface hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-surface-container-high px-2 py-1 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-colors duration-150" href="#">Book a Ride</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-inverse-on-surface hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-surface-container-high px-2 py-1 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-colors duration-150" href="#">My Bookings</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-inverse-on-surface hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-surface-container-high px-2 py-1 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-colors duration-150" href="#">Driver</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-inverse-on-surface hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-surface-container-high px-2 py-1 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-colors duration-150" href="#">Help</a>
+</nav>
+<!-- Trailing Primary Action: Language Toggle -->
+<button class="shrink-0 ml-2 px-3 py-2 min-h-[44px] rounded-lg border border-outline-variant bg-surface-container-lowest text-label-md font-label-md text-primary hover:bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-colors duration-150 flex items-center gap-1.5" id="lang-toggle" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">translate</span>
+<span>नेपाली / EN</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-xl mx-auto px-6 py-6 flex flex-col gap-10">
+<!-- Hero Section -->
+<section class="flex flex-col gap-5">
+<div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+          सुरक्षित र भरपर्दो • Safe &amp; Reliable
+        </span>
+</div>
+<div class="flex flex-col gap-2">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">
+          गाउँघरको भरपर्दो यातायात सेवा
+          <span class="block font-title-md text-title-md text-on-surface-variant mt-1 font-normal">
+            (Reliable Village Transport Service)
+          </span>
+</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+          सहज, सस्तो र समयमै गन्तव्यमा पुग्नको लागि स्थानीय अटो र सवारी सेवा। Easy, affordable, and timely local rides across your village.
+        </p>
+</div>
+<!-- Primary CTA -->
+<a class="w-full min-h-[52px] px-5 py-3.5 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2.5 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-colors duration-150" href="#book">
+<span aria-hidden="true" class="material-symbols-outlined text-[22px]">electric_rickshaw</span>
+<span>Book a Ride / गाडी बुक गर्नुहोस्</span>
+</a>
+<!-- Clean Rural Auto-Rickshaw Photo -->
+<div class="w-full overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low">
+<img class="w-full h-52 object-cover" data-alt="A clean, modern green and white electric auto-rickshaw parked on a neat rural paved road in Nepal with lush green hills and terraced fields in the background under bright, clear morning sunlight. The photography style is crisp, high-contrast, and natural, emphasizing dependability, community warmth, and minimalist utility with a bright white and vibrant green color harmony." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3EWDw71uefWde7idhHxbbFsH-3OnCYs93G8uIG1xl8tRDWOR7L1WOPuFpq0x47nmB8LZrvxC4htmoz0mleG6E_Ap5JwE1kRMTGie7sPwyCFZNJ1Z7FewUCGZDwyWKkCwfE7KjBF3-_mCysV5N1YtT_mTfQctTTIhpAFqJ5iIhhiROO_JEcJ0y3HabiWHXF4Ioz5NF7gBxnOdr-JHbHGMDRvHKkXg3k6MHOGtsp5_q"/>
+</div>
+</section>
+<!-- Choose Your Role Section -->
+<section class="flex flex-col gap-4">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">
+        सेवा छान्नुहोस् • Choose Your Role
+      </h2>
+<div class="flex flex-col gap-3">
+<!-- Passenger Card -->
+<a class="w-full p-5 rounded-xl bg-surface-container-lowest border border-outline-variant hover:border-primary hover:bg-surface-container-low flex items-center justify-between gap-4 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-colors duration-150" href="#passenger">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+<span aria-hidden="true" class="material-symbols-outlined text-[26px]">person</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">I am a Passenger / म यात्रु हुँ</span>
+<span class="font-body-md text-body-md text-on-surface-variant">गाडी खोज्नुहोस् र भाडा हेर्नुहोस्</span>
+</div>
+</div>
+<span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant shrink-0">chevron_right</span>
+</a>
+<!-- Driver Card -->
+<a class="w-full p-5 rounded-xl bg-surface-container-lowest border border-outline-variant hover:border-primary hover:bg-surface-container-low flex items-center justify-between gap-4 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-colors duration-150" href="#driver">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container text-primary flex items-center justify-center shrink-0">
+<span aria-hidden="true" class="material-symbols-outlined text-[26px]">badge</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">I am a Driver / म चालक हुँ</span>
+<span class="font-body-md text-body-md text-on-surface-variant">यात्रुको अनुरोध स्वीकार गर्नुहोस्</span>
+</div>
+</div>
+<span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant shrink-0">chevron_right</span>
+</a>
+</div>
+</section>
+<!-- How It Works Section -->
+<section class="flex flex-col gap-4">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">
+        How It Works / कसरी प्रयोग गर्ने
+      </h2>
+<div class="flex flex-col gap-3">
+<!-- Step 1 -->
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center shrink-0">
+            1
+          </div>
+<div class="flex flex-col gap-0.5">
+<h3 class="font-title-md text-title-md text-on-surface">स्थान छान्नुहोस् • Select Location</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">आफ्नो जाने र आउने ठाउँ छान्नुहोस्। Choose your pickup and drop-off points.</p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center shrink-0">
+            2
+          </div>
+<div class="flex flex-col gap-0.5">
+<h3 class="font-title-md text-title-md text-on-surface">गाडी बुक गर्नुहोस् • Confirm Ride</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">तोकिएको भाडा हेरेर बुक गर्नुहोस्। View clear fare and confirm your auto.</p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center shrink-0">
+            3
+          </div>
+<div class="flex flex-col gap-0.5">
+<h3 class="font-title-md text-title-md text-on-surface">सुरक्षित यात्रा • Safe Journey</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">नजिकको चालक तुरुन्तै आउनेछन्। Nearby driver arrives right at your spot.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Emergency Contact Banner -->
+<section class="p-5 rounded-xl bg-error-container border-l-4 border-error flex flex-col gap-4">
+<div class="flex items-start gap-3">
+<span aria-hidden="true" class="material-symbols-outlined text-error text-[26px] shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;">emergency</span>
+<div class="flex flex-col gap-1">
+<h2 class="font-title-md text-title-md text-on-error-container">
+            Emergency Contact / आपतकालीन सम्पर्क
+          </h2>
+<p class="font-body-md text-body-md text-on-error-container">
+            यात्राको क्रममा कुनै समस्या परेमा तुरुन्तै सम्पर्क गर्नुहोस्। Need urgent help during a ride?
+          </p>
+</div>
+</div>
+<a class="w-full min-h-[52px] px-4 py-3 rounded-lg bg-error text-on-error font-label-lg text-label-lg flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-error focus:ring-offset-2 transition-colors duration-150" href="tel:100">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">call</span>
+<span>Call 100 / +977-9800000000</span>
+</a>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-inverse-surface border-t border-outline-variant dark:border-outline mt-6">
+<div class="flex flex-col md:flex-row justify-between items-center w-full max-w-7xl mx-auto px-4 md:px-8 py-8 gap-4">
+<p class="text-title-md font-title-md font-bold text-primary dark:text-inverse-primary text-center md:text-left">
+        © 2025 Gram Auto Sewa • ग्रामीण यातायात सेवा
+      </p>
+<nav aria-label="Footer Navigation" class="flex flex-wrap justify-center items-center gap-x-5 gap-y-2">
+<a class="text-body-md font-body-md text-primary dark:text-inverse-primary font-bold hover:text-primary dark:hover:text-inverse-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-colors duration-150" href="#">Home</a>
+<a class="text-body-md font-body-md text-on-surface-variant dark:text-inverse-on-surface hover:text-primary dark:hover:text-inverse-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-colors duration-150" href="#">Book a Ride</a>
+<a class="text-body-md font-body-md text-on-surface-variant dark:text-inverse-on-surface hover:text-primary dark:hover:text-inverse-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-colors duration-150" href="#">My Bookings</a>
+<a class="text-body-md font-body-md text-on-surface-variant dark:text-inverse-on-surface hover:text-primary dark:hover:text-inverse-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-colors duration-150" href="#">Driver Dashboard</a>
+<a class="text-body-md font-body-md text-on-surface-variant dark:text-inverse-on-surface hover:text-primary dark:hover:text-inverse-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-colors duration-150" href="#">Contact &amp; Help</a>
+</nav>
+</div>
+</footer>
+</body></html>

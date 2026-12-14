@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}My Profile — {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="max-w-3xl mx-auto px-4 sm:px-6 py-10">
+  <div class="mb-6 flex items-center justify-between gap-4">
+    <a href="{{ url_for('admin_dashboard' if current_user.is_admin else 'dashboard') }}" class="text-sm font-bold text-[#0f2444] hover:text-[#ea580c]">
+      &larr; Back to Dashboard
+    </a>
+  </div>
+
+  <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm">
+    <div class="bg-[#0f2444] text-white px-6 sm:px-8 py-6">
+      <p class="text-xs font-bold uppercase tracking-wider text-orange-300">Account Profile</p>
+      <h1 class="mt-1 text-2xl sm:text-3xl font-extrabold">{{ current_user.full_name }}</h1>
+      <p class="mt-1 text-sm text-slate-300">Role: {{ current_user.role|title }}</p>
+    </div>
+
+    <div class="p-6 sm:p-8">
+      <dl class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div class="rounded-xl border border-slate-200 bg-[#f8f7f4] p-4">
+          <dt class="text-xs font-bold uppercase tracking-wide text-slate-500">Full Name</dt>
+          <dd class="mt-1 text-base font-bold text-[#0f2444]">{{ current_user.full_name }}</dd>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-[#f8f7f4] p-4">
+          <dt class="text-xs font-bold uppercase tracking-wide text-slate-500">Email Address</dt>
+          <dd class="mt-1 text-base font-bold text-[#0f2444]">{{ current_user.email }}</dd>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-[#f8f7f4] p-4">
+          <dt class="text-xs font-bold uppercase tracking-wide text-slate-500">Mobile Number</dt>
+          <dd class="mt-1 text-base font-bold text-[#0f2444] tabular-nums">{{ current_user.mobile }}</dd>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-[#f8f7f4] p-4">
+          <dt class="text-xs font-bold uppercase tracking-wide text-slate-500">Address</dt>
+          <dd class="mt-1 text-base font-bold text-[#0f2444]">{{ current_user.address }}</dd>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-[#f8f7f4] p-4">
+          <dt class="text-xs font-bold uppercase tracking-wide text-slate-500">Member Since</dt>
+          <dd class="mt-1 text-base font-bold text-[#0f2444] tabular-nums">{{ current_user.created_at.strftime('%Y-%m-%d') }}</dd>
+        </div>
+
+        {% if not current_user.is_admin %}
+          <div class="rounded-xl border border-slate-200 bg-[#f8f7f4] p-4">
+            <dt class="text-xs font-bold uppercase tracking-wide text-slate-500">Total Bookings</dt>
+            <dd class="mt-1 text-base font-bold text-[#0f2444] tabular-nums">{{ total_bookings }}</dd>
+          </div>
+        {% endif %}
+      </dl>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        {% if not current_user.is_admin %}
+          <a href="{{ url_for('my_bookings') }}" class="rounded-xl bg-[#ea580c] px-5 py-2.5 text-sm font-bold text-white hover:bg-orange-600 transition-colors">
+            View My Bookings
+          </a>
+          <a href="{{ url_for('vehicles') }}" class="rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-bold text-[#0f2444] hover:bg-slate-50 transition-colors">
+            Browse Vehicles
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

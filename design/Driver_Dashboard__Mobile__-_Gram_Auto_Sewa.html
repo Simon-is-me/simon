@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ne"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Driver Dashboard • Gram Auto Sewa • ग्रामीण यातायात सेवा</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "background": "#faf8ff",
+            "surface-dim": "#d2d9f4",
+            "on-tertiary-fixed-variant": "#8a143c",
+            "surface-container-high": "#e2e7ff",
+            "tertiary": "#a72d51",
+            "error": "#ba1a1a",
+            "outline-variant": "#bdcaba",
+            "surface-tint": "#006e2d",
+            "outline": "#6e7b6c",
+            "secondary": "#006d30",
+            "surface-variant": "#dae2fd",
+            "on-error-container": "#93000a",
+            "tertiary-fixed-dim": "#ffb2bf",
+            "primary-fixed-dim": "#62df7d",
+            "on-tertiary-fixed": "#3f0016",
+            "surface-bright": "#faf8ff",
+            "on-surface-variant": "#3e4a3d",
+            "on-secondary-fixed-variant": "#005323",
+            "on-tertiary-container": "#fffbff",
+            "secondary-container": "#92f5a4",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed": "#00210a",
+            "on-primary": "#ffffff",
+            "on-background": "#131b2e",
+            "tertiary-fixed": "#ffd9de",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-fixed": "#002109",
+            "on-secondary": "#ffffff",
+            "on-secondary-container": "#007233",
+            "secondary-fixed-dim": "#79db8d",
+            "surface-container-highest": "#dae2fd",
+            "on-primary-container": "#f7fff2",
+            "inverse-primary": "#62df7d",
+            "on-primary-fixed-variant": "#005320",
+            "inverse-surface": "#283044",
+            "secondary-fixed": "#95f8a7",
+            "on-surface": "#131b2e",
+            "primary-fixed": "#7ffc97",
+            "on-error": "#ffffff",
+            "surface-container": "#eaedff",
+            "surface": "#faf8ff",
+            "tertiary-container": "#c74668",
+            "inverse-on-surface": "#eef0ff",
+            "primary": "#006b2c",
+            "surface-container-low": "#f2f3ff",
+            "on-tertiary": "#ffffff",
+            "primary-container": "#00873a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.25rem",
+            "space-xs": "0.5rem",
+            "space-xl": "3rem",
+            "space-sm": "0.75rem",
+            "space-md": "1.25rem",
+            "space-lg": "2rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Noto Sans"],
+            "headline-md": ["Noto Sans"],
+            "title-lg": ["Noto Sans"],
+            "title-md": ["Noto Sans"],
+            "body-lg": ["Noto Sans"],
+            "body-md": ["Noto Sans"],
+            "label-md": ["Noto Sans"],
+            "label-lg": ["Noto Sans"],
+            "headline-lg-mobile": ["Noto Sans"],
+            "headline-sm": ["Noto Sans"],
+            "label-sm": ["Noto Sans"]
+          },
+          "fontSize": {
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+            "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "title-md": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "label-lg": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-sm": ["22px", { "lineHeight": "30px", "fontWeight": "600" }],
+            "label-sm": ["13px", { "lineHeight": "18px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Noto Sans', sans-serif;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline w-full sticky top-0 z-30">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-4 md:px-8 py-3">
+<a class="text-title-lg font-title-lg font-bold text-primary dark:text-inverse-primary tracking-tight" href="#">
+        Gram Auto Sewa • ग्रामीण यातायात सेवा
+      </a>
+<nav aria-label="Main Navigation" class="hidden md:flex items-center gap-6">
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-inverse-on-surface hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-surface-container-high px-2 py-1 rounded focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-colors duration-150" href="#">Home</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-inverse-on-surface hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-surface-container-high px-2 py-1 rounded focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-colors duration-150" href="#">Book a Ride</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-inverse-on-surface hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-surface-container-high px-2 py-1 rounded focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-colors duration-150" href="#">My Bookings</a>
+<a class="text-label-lg font-label-lg text-primary dark:text-inverse-primary font-bold border-b-2 border-primary dark:border-inverse-primary pb-1 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-colors duration-150" href="#">Driver</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-inverse-on-surface hover:text-primary dark:hover:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-surface-container-high px-2 py-1 rounded focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-colors duration-150" href="#">Help</a>
+</nav>
+<button class="text-label-lg font-label-lg text-primary dark:text-inverse-primary bg-surface-container-low hover:bg-surface-container-high px-3 py-2 rounded-lg border border-outline-variant focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-colors duration-150 shrink-0" type="button">
+        नेपाली / EN
+      </button>
+</div>
+</header>
+<!-- Main Mobile-First Content -->
+<main class="flex-1 w-full max-w-2xl mx-auto px-4 py-6 space-y-8">
+<!-- Page Title -->
+<div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background">
+        Driver Dashboard • चालक ड्यासबोर्ड
+      </h1>
+</div>
+<!-- Driver Profile Card -->
+<section aria-label="Driver Profile" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 space-y-5">
+<div class="flex items-start gap-4">
+<img class="w-20 h-20 rounded-xl object-cover border border-outline-variant shrink-0 bg-surface-container-low" data-alt="A warm, natural outdoor portrait of a smiling middle-aged Nepali man wearing a neat collared shirt, standing beside a green and yellow rural auto rickshaw in a bright, sunlit village road in Nepal. The lighting is crisp daylight with soft natural shadows, rendered in a clean, realistic documentary photography style that complements a minimal light-mode mobile interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBeyoSxKSEIb8SLJ4669lhw7uMdJUzhec0ssF7lczMxdZi35KUsr4MpfSbXxqOalHTxTamaqopMb3d0b42uRJauV5lr5j3V3ePFqcXiJzpiRgn-3g2mpk-Oxn-MxhLJ8O6Xh--lwo5otghYW3xd9ca09Zy0-NJh_UCr1uwAxjLJkEjddz2rebI0TL_cO31ugmCxsLLfDL8KK_jUqXskKm43IImAjxOVm_8RJYwNWB_"/>
+<div class="flex-1 min-w-0 space-y-1.5">
+<div class="inline-flex items-center gap-1.5 bg-secondary-container text-on-secondary-container px-2.5 py-1 rounded-full">
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label-sm text-label-sm">Verified Driver • प्रमाणित चालक</span>
+</div>
+<h2 class="font-title-lg text-title-lg text-on-surface leading-snug">
+            हरि प्रसाद गुरुङ / Hari Prasad Gurung
+          </h2>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-lg text-primary">electric_rickshaw</span>
+<span>Auto Rickshaw - बा २ ज १२३४</span>
+</p>
+</div>
+</div>
+<!-- Large Availability Toggle Switch -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-4 flex items-center justify-between gap-4">
+<div class="space-y-0.5">
+<p class="font-title-md text-title-md text-on-surface" id="availability-label">
+            उपलब्ध छ / Available for Rides
+          </p>
+<p class="font-label-sm text-label-sm text-on-surface-variant" id="availability-sublabel">
+            नयाँ सवारी अनुरोधहरू प्राप्त भइरहेका छन्
+          </p>
+</div>
+<button aria-checked="true" aria-labelledby="availability-label" class="relative inline-flex h-9 w-16 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" id="availability-toggle" role="switch" type="button">
+<span class="pointer-events-none inline-block h-8 w-8 transform rounded-full bg-on-primary transition duration-150 translate-x-7" id="availability-knob"></span>
+</button>
+</div>
+</section>
+<!-- Incoming Ride Requests Section -->
+<section aria-label="Incoming Ride Requests" class="space-y-4">
+<div class="flex items-center justify-between gap-3">
+<h2 class="font-headline-sm text-headline-sm text-on-background">
+          Incoming Ride Requests / नयाँ सवारी अनुरोधहरू
+        </h2>
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-primary text-on-primary font-label-md text-label-md shrink-0" id="requests-count-badge">
+          2 New Requests
+        </span>
+</div>
+<div class="space-y-4" id="requests-list">
+<!-- Request Card 1 -->
+<article class="request-card bg-surface-container-lowest border border-outline-variant rounded-xl p-5 space-y-4">
+<div class="flex items-center justify-between gap-2 pb-3 border-b border-outline-variant">
+<span class="font-label-md text-label-md text-on-surface-variant">Estimated Fare • अनुमानित भाडा</span>
+<span class="font-title-lg text-title-lg text-primary font-bold">रु. १५० / NPR 150</span>
+</div>
+<div class="space-y-3">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5">location_on</span>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Pickup • चढ्ने स्थान</p>
+<p class="font-body-md text-body-md text-on-surface font-medium">भानु चोक / Bhanu Chowk</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary mt-0.5">flag</span>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Destination • गन्तव्य</p>
+<p class="font-body-md text-body-md text-on-surface font-medium">रामपुर स्वास्थ्य चौकी / Rampur Health Post</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3 pt-1">
+<div class="flex items-center gap-2 bg-surface-container-low rounded-lg px-3 py-2">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">group</span>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Passengers</p>
+<p class="font-label-md text-label-md text-on-surface">२ जना / 2</p>
+</div>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-low rounded-lg px-3 py-2">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">call</span>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Phone</p>
+<p class="font-label-md text-label-md text-on-surface">9841-XXXXXX</p>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 action-buttons">
+<button class="min-h-[52px] w-full flex items-center justify-center gap-2 bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-colors duration-150" onclick="handleRequestAction(this, 'accepted')" type="button">
+<span class="material-symbols-outlined">check_circle</span>
+<span>Accept / स्वीकार गर्नुहोस्</span>
+</button>
+<button class="min-h-[52px] w-full flex items-center justify-center gap-2 bg-surface-container-lowest hover:bg-error-container text-error border-2 border-error font-label-lg text-label-lg rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-error focus:ring-offset-2 transition-colors duration-150" onclick="handleRequestAction(this, 'rejected')" type="button">
+<span class="material-symbols-outlined">cancel</span>
+<span>Reject / अस्वीकार गर्नुहोस्</span>
+</button>
+</div>
+</article>
+<!-- Request Card 2 -->
+<article class="request-card bg-surface-container-lowest border border-outline-variant rounded-xl p-5 space-y-4">
+<div class="flex items-center justify-between gap-2 pb-3 border-b border-outline-variant">
+<span class="font-label-md text-label-md text-on-surface-variant">Estimated Fare • अनुमानित भाडा</span>
+<span class="font-title-lg text-title-lg text-primary font-bold">रु. २२० / NPR 220</span>
+</div>
+<div class="space-y-3">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5">location_on</span>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Pickup • चढ्ने स्थान</p>
+<p class="font-body-md text-body-md text-on-surface font-medium">सिमलचौर बसपार्क / Simalchaur Bus Park</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary mt-0.5">flag</span>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Destination • गन्तव्य</p>
+<p class="font-body-md text-body-md text-on-surface font-medium">देउराली बजार / Deurali Bazaar</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3 pt-1">
+<div class="flex items-center gap-2 bg-surface-container-low rounded-lg px-3 py-2">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">group</span>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Passengers</p>
+<p class="font-label-md text-label-md text-on-surface">३ जना / 3</p>
+</div>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-low rounded-lg px-3 py-2">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">call</span>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Phone</p>
+<p class="font-label-md text-label-md text-on-surface">9856-XXXXXX</p>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 action-buttons">
+<button class="min-h-[52px] w-full flex items-center justify-center gap-2 bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-colors duration-150" onclick="handleRequestAction(this, 'accepted')" type="button">
+<span class="material-symbols-outlined">check_circle</span>
+<span>Accept / स्वीकार गर्नुहोस्</span>
+</button>
+<button class="min-h-[52px] w-full flex items-center justify-center gap-2 bg-surface-container-lowest hover:bg-error-container text-error border-2 border-error font-label-lg text-label-lg rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-error focus:ring-offset-2 transition-colors duration-150" onclick="handleRequestAction(this, 'rejected')" type="button">
+<span class="material-symbols-outlined">cancel</span>
+<span>Reject / अस्वीकार गर्नुहोस्</span>
+</button>
+</div>
+</article>
+</div>
+</section>
+<!-- Completed Rides Section -->
+<section aria-label="Completed Rides" class="space-y-4">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-background">
+          Completed Rides / सम्पन्न भएका सवारीहरू
+        </h2>
+<div class="inline-flex items-center gap-2 bg-secondary-container text-on-secondary-container px-3.5 py-1.5 rounded-lg self-start sm:self-auto">
+<span class="material-symbols-outlined text-lg">payments</span>
+<span class="font-label-lg text-label-lg">Today's Earnings: रु. १,०५०</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl divide-y divide-outline-variant">
+<!-- Completed Ride 1 -->
+<div class="p-4 flex items-center justify-between gap-3">
+<div class="flex items-start gap-3 min-w-0">
+<span class="material-symbols-outlined text-primary mt-0.5">check_circle</span>
+<div class="min-w-0">
+<p class="font-body-md text-body-md text-on-surface font-medium truncate">
+                बगैंचा टोल → मुख्य बजार
+              </p>
+<p class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span>10:45 AM • २ यात्रु</span>
+</p>
+</div>
+</div>
+<span class="font-title-md text-title-md text-on-surface font-bold shrink-0">रु. ३५०</span>
+</div>
+<!-- Completed Ride 2 -->
+<div class="p-4 flex items-center justify-between gap-3">
+<div class="flex items-start gap-3 min-w-0">
+<span class="material-symbols-outlined text-primary mt-0.5">check_circle</span>
+<div class="min-w-0">
+<p class="font-body-md text-body-md text-on-surface font-medium truncate">
+                माध्यमिक विद्यालय → भानु चोक
+              </p>
+<p class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span>09:20 AM • १ यात्रु</span>
+</p>
+</div>
+</div>
+<span class="font-title-md text-title-md text-on-surface font-bold shrink-0">रु. २५०</span>
+</div>
+<!-- Completed Ride 3 -->
+<div class="p-4 flex items-center justify-between gap-3">
+<div class="flex items-start gap-3 min-w-0">
+<span class="material-symbols-outlined text-primary mt-0.5">check_circle</span>
+<div class="min-w-0">
+<p class="font-body-md text-body-md text-on-surface font-medium truncate">
+                खोला किनार → कृषि सहकारी
+              </p>
+<p class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span>08:05 AM • ३ यात्रु</span>
+</p>
+</div>
+</div>
+<span class="font-title-md text-title-md text-on-surface font-bold shrink-0">रु. ४५०</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-inverse-surface border-t border-outline-variant dark:border-outline w-full mt-12">
+<div class="flex flex-col md:flex-row justify-between items-center w-full max-w-7xl mx-auto px-4 md:px-8 py-8 gap-4">
+<p class="text-body-md font-body-md text-on-surface-variant dark:text-inverse-on-surface text-center md:text-left">
+        © 2025 Gram Auto Sewa • ग्रामीण यातायात सेवा
+      </p>
+<nav aria-label="Footer Navigation" class="flex flex-wrap justify-center items-center gap-4 md:gap-6">
+<a class="text-body-md font-body-md text-on-surface-variant dark:text-inverse-on-surface hover:text-primary dark:hover:text-inverse-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-colors duration-150" href="#">Home</a>
+<a class="text-body-md font-body-md text-on-surface-variant dark:text-inverse-on-surface hover:text-primary dark:hover:text-inverse-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-colors duration-150" href="#">Book a Ride</a>
+<a class="text-body-md font-body-md text-on-surface-variant dark:text-inverse-on-surface hover:text-primary dark:hover:text-inverse-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-colors duration-150" href="#">My Bookings</a>
+<a class="text-body-md font-body-md text-primary dark:text-inverse-primary font-bold focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-colors duration-150" href="#">Driver Dashboard</a>
+<a class="text-body-md font-body-md text-on-surface-variant dark:text-inverse-on-surface hover:text-primary dark:hover:text-inverse-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-colors duration-150" href="#">Contact &amp; Help</a>
+</nav>
+</div>
+</footer>
+<script>
+    // Availability toggle interaction
+    const toggleBtn = document.getElementById('availability-toggle');
+    const toggleKnob = document.getElementById('availability-knob');
+    const availabilityLabel = document.getElementById('availability-label');
+    const availabilitySublabel = document.getElementById('availability-sublabel');
+
+    toggleBtn.addEventListener('click', () => {
+      const isChecked = toggleBtn.getAttribute('aria-checked') === 'true';
+      const nextState = !isChecked;
+      toggleBtn.setAttribute('aria-checked', String(nextState));
+
+      if (nextState) {
+        toggleBtn.classList.remove('bg-outline');
+        toggleBtn.classList.add('bg-primary');
+        toggleKnob.classList.remove('translate-x-0');
+        toggleKnob.classList.add('translate-x-7');
+        availabilityLabel.textContent = 'उपलब्ध छ / Available for Rides';
+        availabilitySublabel.textContent = 'नयाँ सवारी अनुरोधहरू प्राप्त भइरहेका छन्';
+      } else {
+        toggleBtn.classList.remove('bg-primary');
+        toggleBtn.classList.add('bg-outline');
+        toggleKnob.classList.remove('translate-x-7');
+        toggleKnob.classList.add('translate-x-0');
+        availabilityLabel.textContent = 'उपलब्ध छैन / Offline';
+        availabilitySublabel.textContent = 'सवारी अनुरोधहरू हाल बन्द छन्';
+      }
+    });
+
+    // Ride request Accept / Reject interaction
+    let remainingRequests = 2;
+    function handleRequestAction(buttonEl, action) {
+      const card = buttonEl.closest('.request-card');
+      const actionsContainer = card.querySelector('.action-buttons');
+
+      if (action === 'accepted') {
+        actionsContainer.innerHTML = `
+          <div class="col-span-full bg-secondary-container text-on-secondary-container rounded-lg px-4 py-3 flex items-center justify-center gap-2 font-label-lg text-label-lg">
+            <span class="material-symbols-outlined">check_circle</span>
+            <span>स्वीकार गरियो / Ride Accepted</span>
+          </div>
+        `;
+      } else {
+        actionsContainer.innerHTML = `
+          <div class="col-span-full bg-error-container text-on-error-container rounded-lg px-4 py-3 flex items-center justify-center gap-2 font-label-lg text-label-lg">
+            <span class="material-symbols-outlined">cancel</span>
+            <span>अस्वीकार गरियो / Ride Rejected</span>
+          </div>
+        `;
+      }
+
+      if (remainingRequests > 0) {
+        remainingRequests--;
+        const badge = document.getElementById('requests-count-badge');
+        badge.textContent = `${remainingRequests} New Request${remainingRequests === 1 ? '' : 's'}`;
+      }
+    }
+  </script>
+</body></html>

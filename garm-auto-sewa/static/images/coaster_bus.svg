@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#eef2f6"/>
+  <path d="M0 420 L210 290 L410 380 L610 280 L800 385 L800 600 L0 600 Z" fill="#cbd5e1"/>
+  <rect x="0" y="455" width="800" height="145" fill="#1e293b"/>
+  <line x1="0" y1="528" x2="800" y2="528" stroke="#f97316" stroke-width="6" stroke-dasharray="36 28"/>
+  <!-- Coaster Bus Body -->
+  <path d="M125 425 L125 265 Q125 240 155 240 L605 240 Q638 240 652 272 L675 345 L675 425 Q675 440 658 440 L142 440 Q125 440 125 425 Z" fill="#ffffff" stroke="#0f2444" stroke-width="6"/>
+  <!-- Navy roof & orange lower band -->
+  <path d="M128 272 Q128 243 155 243 L605 243 Q634 243 646 272 Z" fill="#0f2444"/>
+  <rect x="128" y="378" width="544" height="22" fill="#ea580c"/>
+  <!-- Windows -->
+  <rect x="155" y="286" width="80" height="58" rx="6" fill="#0f2444"/>
+  <rect x="248" y="286" width="80" height="58" rx="6" fill="#0f2444"/>
+  <rect x="341" y="286" width="80" height="58" rx="6" fill="#0f2444"/>
+  <rect x="434" y="286" width="80" height="58" rx="6" fill="#0f2444"/>
+  <path d="M527 286 L622 286 L645 344 L527 344 Z" fill="#0f2444"/>
+  <!-- Wheels -->
+  <circle cx="245" cy="442" r="44" fill="#0f172a"/>
+  <circle cx="245" cy="442" r="22" fill="#e2e8f0"/>
+  <circle cx="565" cy="442" r="44" fill="#0f172a"/>
+  <circle cx="565" cy="442" r="22" fill="#e2e8f0"/>
+</svg>

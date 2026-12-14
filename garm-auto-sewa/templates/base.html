@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ app_name }} — {{ app_tagline }}{% endblock %}</title>
+  <meta name="description" content="Garm Auto Sewa: Your Journey, Our Vehicles. Browse cars, SUVs, vans, jeeps, and buses and submit online vehicle booking requests.">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body class="min-h-screen flex flex-col bg-[#f8f7f4] text-[#0f2444] antialiased selection:bg-[#ea580c] selection:text-white">
+  <!-- Top Contact Ribbon -->
+  <div class="bg-[#091830] text-slate-200 text-xs sm:text-sm border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
+        <span class="font-semibold text-orange-400">Garm Auto Sewa Dispatch</span>
+        <span>Call: +977-11-620415 / +977-9800000001</span>
+        <span class="hidden sm:inline">Chautara &amp; Kathmandu Valley Service</span>
+      </div>
+      <div class="text-slate-300 font-medium">
+        {{ app_tagline }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Primary Navigation Header -->
+  <header class="bg-[#0f2444] text-white shadow-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-18 py-3 gap-4">
+        <!-- Brand -->
+        <a href="{{ url_for('home') }}" class="flex items-center gap-3 group focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-400 rounded-md">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#ea580c] text-white shadow-sm group-hover:bg-orange-500 transition-colors">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 17h14v-5l-2-5H7L5 12v5z" />
+              <circle cx="7.5" cy="17.5" r="1.5" />
+              <circle cx="16.5" cy="17.5" r="1.5" />
+              <path d="M5 12h14" />
+            </svg>
+          </div>
+          <div>
+            <span class="block text-xl font-extrabold tracking-tight leading-none text-white">Garm Auto Sewa</span>
+            <span class="block text-xs font-medium text-orange-300 mt-1">{{ app_tagline }}</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-1 text-sm font-semibold">
+          <a href="{{ url_for('home') }}" class="px-3.5 py-2 rounded-lg transition-colors {% if request.endpoint == 'home' %}bg-white/15 text-orange-300{% else %}text-slate-100 hover:bg-white/10 hover:text-white{% endif %}">Home</a>
+          <a href="{{ url_for('vehicles') }}" class="px-3.5 py-2 rounded-lg transition-colors {% if request.endpoint in ['vehicles', 'vehicle_detail'] %}bg-white/15 text-orange-300{% else %}text-slate-100 hover:bg-white/10 hover:text-white{% endif %}">Vehicles</a>
+          <a href="{{ url_for('about') }}" class="px-3.5 py-2 rounded-lg transition-colors {% if request.endpoint == 'about' %}bg-white/15 text-orange-300{% else %}text-slate-100 hover:bg-white/10 hover:text-white{% endif %}">About Us</a>
+          <a href="{{ url_for('contact') }}" class="px-3.5 py-2 rounded-lg transition-colors {% if request.endpoint == 'contact' %}bg-white/15 text-orange-300{% else %}text-slate-100 hover:bg-white/10 hover:text-white{% endif %}">Contact</a>
+
+          {% if current_user.is_authenticated %}
+            {% if current_user.is_admin %}
+              <a href="{{ url_for('admin_dashboard') }}" class="px-3.5 py-2 rounded-lg transition-colors {% if request.endpoint and request.endpoint.startswith('admin_') %}bg-[#ea580c] text-white{% else %}bg-white/10 text-orange-300 hover:bg-[#ea580c] hover:text-white{% endif %}">Admin Panel</a>
+            {% else %}
+              <a href="{{ url_for('dashboard') }}" class="px-3.5 py-2 rounded-lg transition-colors {% if request.endpoint == 'dashboard' %}bg-white/15 text-orange-300{% else %}text-slate-100 hover:bg-white/10 hover:text-white{% endif %}">Dashboard</a>
+              <a href="{{ url_for('my_bookings') }}" class="px-3.5 py-2 rounded-lg transition-colors {% if request.endpoint in ['my_bookings', 'booking_detail'] %}bg-white/15 text-orange-300{% else %}text-slate-100 hover:bg-white/10 hover:text-white{% endif %}">My Bookings</a>
+              <a href="{{ url_for('profile') }}" class="px-3.5 py-2 rounded-lg transition-colors {% if request.endpoint == 'profile' %}bg-white/15 text-orange-300{% else %}text-slate-100 hover:bg-white/10 hover:text-white{% endif %}">Profile</a>
+            {% endif %}
+          {% endif %}
+        </nav>
+
+        <!-- Desktop Auth Actions -->
+        <div class="hidden lg:flex items-center gap-3">
+          {% if current_user.is_authenticated %}
+            <span class="text-sm text-slate-200 font-medium">
+              {{ current_user.full_name }}
+              {% if current_user.is_admin %}
+                <span class="ml-1 inline-block rounded bg-orange-500/20 border border-orange-400/50 px-1.5 py-0.5 text-[11px] font-bold uppercase text-orange-300">Admin</span>
+              {% endif %}
+            </span>
+            <form method="post" action="{{ url_for('logout') }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit" class="rounded-lg border border-white/25 bg-white/10 px-4 py-2 text-sm font-semibold text-white hover:bg-white/20 transition-colors cursor-pointer">
+                Log Out
+              </button>
+            </form>
+          {% else %}
+            <a href="{{ url_for('login') }}" class="rounded-lg border border-white/25 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10 transition-colors">
+              Log In
+            </a>
+            <a href="{{ url_for('register') }}" class="rounded-lg bg-[#ea580c] px-4 py-2 text-sm font-bold text-white shadow-sm hover:bg-orange-500 transition-colors">
+              Register
+            </a>
+          {% endif %}
+        </div>
+
+        <!-- Mobile Pure-HTML Menu Toggle (No JS required) -->
+        <details class="lg:hidden relative">
+          <summary class="list-none cursor-pointer rounded-lg border border-white/25 bg-white/10 px-3.5 py-2 text-sm font-semibold text-white hover:bg-white/20 flex items-center gap-2">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <span>Menu</span>
+          </summary>
+          <div class="absolute right-0 mt-2 w-64 rounded-xl border border-slate-200 bg-white text-[#0f2444] shadow-xl p-3 space-y-1 z-50">
+            <a href="{{ url_for('home') }}" class="block rounded-lg px-3 py-2 text-sm font-semibold hover:bg-slate-100">Home</a>
+            <a href="{{ url_for('vehicles') }}" class="block rounded-lg px-3 py-2 text-sm font-semibold hover:bg-slate-100">Vehicles</a>
+            <a href="{{ url_for('about') }}" class="block rounded-lg px-3 py-2 text-sm font-semibold hover:bg-slate-100">About Us</a>
+            <a href="{{ url_for('contact') }}" class="block rounded-lg px-3 py-2 text-sm font-semibold hover:bg-slate-100">Contact</a>
+            <hr class="border-slate-200 my-2">
+            {% if current_user.is_authenticated %}
+              {% if current_user.is_admin %}
+                <a href="{{ url_for('admin_dashboard') }}" class="block rounded-lg px-3 py-2 text-sm font-bold text-[#ea580c] hover:bg-orange-50">Admin Dashboard</a>
+                <a href="{{ url_for('admin_vehicles') }}" class="block rounded-lg px-3 py-2 text-sm font-semibold hover:bg-slate-100">Manage Vehicles</a>
+                <a href="{{ url_for('admin_bookings') }}" class="block rounded-lg px-3 py-2 text-sm font-semibold hover:bg-slate-100">Manage Bookings</a>
+                <a href="{{ url_for('admin_customers') }}" class="block rounded-lg px-3 py-2 text-sm font-semibold hover:bg-slate-100">Customers</a>
+              {% else %}
+                <a href="{{ url_for('dashboard') }}" class="block rounded-lg px-3 py-2 text-sm font-semibold hover:bg-slate-100">Dashboard</a>
+                <a href="{{ url_for('my_bookings') }}" class="block rounded-lg px-3 py-2 text-sm font-semibold hover:bg-slate-100">My Bookings</a>
+                <a href="{{ url_for('profile') }}" class="block rounded-lg px-3 py-2 text-sm font-semibold hover:bg-slate-100">My Profile</a>
+              {% endif %}
+              <form method="post" action="{{ url_for('logout') }}" class="pt-1">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="w-full text-left rounded-lg bg-[#0f2444] px-3 py-2 text-sm font-semibold text-white hover:bg-[#162d50] cursor-pointer">
+                  Log Out ({{ current_user.full_name }})
+                </button>
+              </form>
+            {% else %}
+              <a href="{{ url_for('login') }}" class="block rounded-lg px-3 py-2 text-sm font-semibold hover:bg-slate-100">Log In</a>
+              <a href="{{ url_for('register') }}" class="block rounded-lg bg-[#ea580c] px-3 py-2 text-sm font-bold text-white text-center hover:bg-orange-600">Create Customer Account</a>
+            {% endif %}
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <!-- Flash Messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-5 space-y-2.5" aria-live="polite">
+        {% for category, message in messages %}
+          {% if category == 'success' %}
+            <div class="rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3.5 text-sm sm:text-base font-medium text-emerald-950 shadow-sm flex items-start gap-3">
+              <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white text-xs font-bold">&#10003;</span>
+              <span>{{ message }}</span>
+            </div>
+          {% elif category == 'error' %}
+            <div class="rounded-xl border border-rose-300 bg-rose-50 px-4 py-3.5 text-sm sm:text-base font-medium text-rose-950 shadow-sm flex items-start gap-3">
+              <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-rose-600 text-white text-xs font-bold">!</span>
+              <span>{{ message }}</span>
+            </div>
+          {% elif category == 'warning' %}
+            <div class="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3.5 text-sm sm:text-base font-medium text-amber-950 shadow-sm flex items-start gap-3">
+              <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-500 text-white text-xs font-bold">!</span>
+              <span>{{ message }}</span>
+            </div>
+          {% else %}
+            <div class="rounded-xl border border-sky-300 bg-sky-50 px-4 py-3.5 text-sm sm:text-base font-medium text-sky-950 shadow-sm flex items-start gap-3">
+              <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-sky-600 text-white text-xs font-bold">i</span>
+              <span>{{ message }}</span>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <!-- Main Content -->
+  <main class="flex-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#0f2444] text-slate-200 mt-16 border-t-4 border-[#ea580c]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div>
+          <div class="flex items-center gap-2.5 mb-3">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#ea580c] text-white font-bold">GA</span>
+            <div>
+              <h2 class="text-lg font-extrabold text-white">Garm Auto Sewa</h2>
+              <p class="text-xs text-orange-300 font-medium">{{ app_tagline }}</p>
+            </div>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed max-w-sm">
+            Reliable online vehicle rental and booking prototype connecting families, travelers, and institutions with well-maintained cars, SUVs, vans, jeeps, and buses.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-bold uppercase tracking-wider text-orange-300 mb-3">Quick Links</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="{{ url_for('home') }}" class="hover:text-white transition-colors">Home</a></li>
+            <li><a href="{{ url_for('vehicles') }}" class="hover:text-white transition-colors">Browse All Vehicles</a></li>
+            <li><a href="{{ url_for('about') }}" class="hover:text-white transition-colors">About Garm Auto Sewa</a></li>
+            <li><a href="{{ url_for('contact') }}" class="hover:text-white transition-colors">Contact &amp; Dispatch Info</a></li>
+            {% if not current_user.is_authenticated %}
+              <li><a href="{{ url_for('register') }}" class="hover:text-white transition-colors">Customer Registration</a></li>
+              <li><a href="{{ url_for('login') }}" class="hover:text-white transition-colors">Customer / Admin Login</a></li>
+            {% endif %}
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-bold uppercase tracking-wider text-orange-300 mb-3">Dispatch Office</h3>
+          <ul class="space-y-2 text-sm text-slate-300">
+            <li><strong class="text-white">Office:</strong> Main Bus Park Road, Chautara &amp; Kathmandu Desk</li>
+            <li><strong class="text-white">Phone:</strong> +977-11-620415 / +977-9800000001</li>
+            <li><strong class="text-white">Email:</strong> support@garmautosewa.demo</li>
+            <li><strong class="text-white">Hours:</strong> Sun – Fri, 6:00 AM – 8:00 PM</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <p>&copy; {{ current_year }} Garm Auto Sewa. Student STEM Exhibition Vehicle Booking Prototype.</p>
+        <p>Bookings require administrator confirmation. No online payment required during reservation.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
